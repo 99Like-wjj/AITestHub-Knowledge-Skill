@@ -6,8 +6,6 @@
 
 [Quick start](#quick-start) · [Hosts and boundaries](#hosts) · [Source checks and maintenance](#maintenance)
 
-<a id="quick-start"></a>
-
 ## Quick start
 
 1. **Choose the sources: ** Name the project, knowledge collection, and authorized material. Start with the index and retrieve full entries only when needed.
