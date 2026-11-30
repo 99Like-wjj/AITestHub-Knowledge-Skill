@@ -1,38 +1,42 @@
 # AITestHub 项目知识 Skill
 
-**把项目功能地图、测试规则和知识条目整理成可追溯、可比较的团队资料。**
+[English](README.en.md) · [AITestHub 平台](https://github.com/99Like-wjj/AITestHub) · [Skill 使用入口](skills/ath-project-knowledge/SKILL.md)
 
-`ath-project-knowledge` · [AITestHub](https://github.com/99Like-wjj/AITestHub) · [English](README.en.md) · [Skill 使用入口](skills/ath-project-knowledge/SKILL.md)
+[整理一条规则](#quick-start) · [比较与写回](#hosts) · [源码维护](#maintenance)
 
-[快速上手](#quick-start) · [宿主与使用边界](#hosts) · [源码验证与维护](#maintenance)
+`ath-project-knowledge` 帮团队维护项目功能地图、通用规则和资料索引。测试人员可以让 AI 查一条规则的来源，也可以把本地资料与平台条目逐项比较。下一次设计用例时，团队能直接引用选定的知识修订。
 
 <a id="quick-start"></a>
 
-## 快速上手
+## 整理一条可复用的规则
 
-1. **限定资料范围**：指定项目、子库和允许读取的内容；先用索引找条目，需要时再查正文。
-2. **整理并标明依据**：用 `ath-project-knowledge` 提炼应用、页面与模块入口；记录规则来源、适用范围和例外，区分观察与已确认规则。
-3. **在平台处理差异**：两边首次都有独立材料时先比较，交给人逐项选择保留本地、平台或合并；缺席和未选内容不删除。
+以订单工作台为例。功能地图说明从哪里打开订单详情，业务规则说明“已支付”的展示条件，接口索引指向订单和支付记录。把三者拆成条目，写用例时就能只取本次涉及的材料。
 
-> 可以这样对 AI 说：用 `ath-project-knowledge` 整理示例项目的登录模块功能地图和已确认规则，只读我指定的资料；如果与平台不同，先列出差异。
+1. 指定项目、子知识库和允许读取的需求或文档。AI 先读索引，再打开与问题有关的正文。
+2. AI 起草条目，写明规则、适用范围、例外和来源。如果代码观察与已确认需求不一致，把差异交给业务人员核对。
+3. 本地和平台各有一份材料时，先比较。对每项差异，人可以选本地、选平台，或编辑合并稿。提交时平台再次核对基准版本，并保留选择回执。未选的条目继续保留。
 
-整理好的项目知识可作为 [Case Design](https://github.com/99Like-wjj/AITestHub-CaseDesign-Skill) 的设计依据，仍需按用例范围与实际版本读取。
+> 用 `ath-project-knowledge` 整理订单的状态展示规则。只读我选的需求 V1 和订单功能地图，标明依据。如果平台已有相关条目，先给我看差异。
+
+![订单项目知识库列出功能地图、状态展示规则和接口资料索引，可按标题、标签或正文检索](docs/readme/project-knowledge.png)
+
+本地构建的项目知识页，使用合成订单资料。通过“导入并比较”可以查看两份资料的差异，通过“版本历史”可以回查条目的修订。用例设计可引用当前任务实际选中的条目。[用例设计 Skill](https://github.com/99Like-wjj/AITestHub-CaseDesign-Skill)
 
 <a id="hosts"></a>
 
-## 宿主与使用边界
+## 哪些内容会写回平台
 
-正式知识、比较和修订历史在 AITestHub。配置、账号和环境由平台的结构化能力管理；知识中只放说明与引用。不上传源码、秘密或整库资料，不自动解决冲突。
+平台保存正式条目、比较结果和修订历史。账号和环境配置由相应的平台服务管理，知识条目只引用这些配置并解释其用途。一次导入缺少某条资料时，既有条目继续保留。两个人同时修改同一条目时，平台会返回版本冲突供人处理。
 
-本地通过宿主配置的官方 MCP 连接平台。[本地命令](src/cli.ts)只整理、查看及恢复本地工作稿，不连接 MCP、不调模型，也不重放请求；平台读取、比较及提交走注入受信工具的 [KnowledgeWorkflow](src/workflow.ts)，私有工作区由[本地适配器](src/local.ts)打开。
+本地 AI 使用宿主配置的官方 MCP。命令行处理私有工作区中的草稿、查看和恢复，`KnowledgeWorkflow` 通过宿主提供的工具读取平台资料、比较和提交。恢复未知写入时，先核对原命令回执。[本地命令](src/cli.ts) · [平台工作流](src/workflow.ts) · [私有工作区适配器](src/local.ts)
 
-[内容与来源](skills/ath-project-knowledge/references/content-and-sources.md) · [平台比较流程](skills/ath-project-knowledge/references/platform-workflow.md) · [运行工具](skills/ath-project-knowledge/references/runtime.md) · [官方 MCP 客户端文档](https://github.com/99Like-wjj/AITestHub/blob/main/tooling/local-client/README.md)
+[内容与来源](skills/ath-project-knowledge/references/content-and-sources.md) · [逐项比较与选择](skills/ath-project-knowledge/references/platform-workflow.md) · [运行工具](skills/ath-project-knowledge/references/runtime.md) · [官方 MCP 客户端](https://github.com/99Like-wjj/AITestHub/blob/main/tooling/local-client/README.md)
 
 <a id="maintenance"></a>
 
-## 源码验证与维护
+## 从源码构建与打包
 
-使用 [package.json](package.json) 锁定的工具版本和仓库锁文件。下面是源码维护命令，不是宿主安装命令。
+使用 [package.json](package.json) 锁定的版本。打包脚本通过 `pwsh` 创建归档，检查 TypeScript 源码可只运行类型检查与构建。[打包脚本](scripts/package.mjs)
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -42,10 +46,4 @@ pnpm package
 pnpm verify:package
 ```
 
-打包需要命令行可用的 PowerShell（`pwsh`），归档命令由 [package.mjs](scripts/package.mjs) 调用。如果只检查 TypeScript 源码，可先运行 `pnpm typecheck` 和 `pnpm build`。
-
-修改前请阅读 [AGENTS.md](AGENTS.md)、[贡献指南](CONTRIBUTING.md)、[开发规范](docs/development/README.md)和 [审查清单](docs/development/review-checklist.md)。提交前运行 `pnpm quality:check`。源码检查不代替真实宿主、权限或业务验收。
-
-真实资料、凭据、运行证据和私有测试不进入公开源码。
-
-[安全说明](SECURITY.md) · [源码发布范围](SOURCE_PUBLICATION.md) · [MIT](LICENSE)
+提交前运行 `pnpm quality:check`。真实资料、凭据和私有工作稿保存在仓库外。[协作约定](AGENTS.md) · [贡献指南](CONTRIBUTING.md) · [开发规范](docs/development/README.md) · [审查清单](docs/development/review-checklist.md) · [安全说明](SECURITY.md) · [源码发布范围](SOURCE_PUBLICATION.md) · [MIT 许可](LICENSE)
