@@ -6,10 +6,10 @@
   "sourceHashes": {
     "packages/contracts/src/base.ts": "60c39d1e217288f2df33a08a2c859aa418de5893603f34699f5dc0c2e4acced9",
     "packages/contracts/src/identity.ts": "853cd24a094313ce9a9c88f42b359d2f32e6b021e8cc4bd3dcdd23cb44e47c62",
-    "packages/contracts/src/knowledge.ts": "dfb73b974c7d1435b15b6c2846ccc6f71c904b3ef762b9ea74c971be2238366f"
+    "packages/contracts/src/knowledge.ts": "b61230aa4ecba5936609f9b415d2d8fc35c01bf1ece7d3bbf33d7785e3f47988"
   },
   "sourceFiles": {
-    "tooling/local-client/contracts/0.1.13/catalog.json": "41a33afda3441591494820742c048c8c35a164a3c32c620980c08ddfddbd7b93"
+    "tooling/local-client/contracts/0.1.13/catalog.json": "e332768ad872aef1ab657dde87f464f816b1ee108f5dfa04e91540863f61ba16"
   },
   "tools": {
     "ath_knowledge": {
@@ -702,14 +702,6 @@
                       "type": "string",
                       "maxLength": 100000
                     },
-                    "bodyFormat": {
-                      "default": "text",
-                      "type": "string",
-                      "enum": [
-                        "text",
-                        "markdown"
-                      ]
-                    },
                     "configurationRefs": {
                       "maxItems": 100,
                       "type": "array",
@@ -848,6 +840,14 @@
                           }
                         ]
                       }
+                    },
+                    "bodyFormat": {
+                      "default": "markdown",
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "markdown"
+                      ]
                     }
                   },
                   "required": [
@@ -941,14 +941,6 @@
                       "type": "string",
                       "maxLength": 100000
                     },
-                    "bodyFormat": {
-                      "default": "text",
-                      "type": "string",
-                      "enum": [
-                        "text",
-                        "markdown"
-                      ]
-                    },
                     "configurationRefs": {
                       "maxItems": 100,
                       "type": "array",
@@ -1087,6 +1079,14 @@
                           }
                         ]
                       }
+                    },
+                    "bodyFormat": {
+                      "default": "markdown",
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "markdown"
+                      ]
                     }
                   },
                   "required": [
@@ -1151,12 +1151,6 @@
                   "type": "string",
                   "format": "uuid",
                   "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-                },
-                "position": {
-                  "default": 0,
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 1000000
                 }
               },
               "required": [
@@ -1419,14 +1413,6 @@
                                 "type": "string",
                                 "maxLength": 100000
                               },
-                              "bodyFormat": {
-                                "default": "text",
-                                "type": "string",
-                                "enum": [
-                                  "text",
-                                  "markdown"
-                                ]
-                              },
                               "configurationRefs": {
                                 "maxItems": 100,
                                 "type": "array",
@@ -1565,6 +1551,14 @@
                                     }
                                   ]
                                 }
+                              },
+                              "bodyFormat": {
+                                "default": "markdown",
+                                "type": "string",
+                                "enum": [
+                                  "text",
+                                  "markdown"
+                                ]
                               }
                             },
                             "required": [
@@ -1815,14 +1809,6 @@
                                 "type": "string",
                                 "maxLength": 100000
                               },
-                              "bodyFormat": {
-                                "default": "text",
-                                "type": "string",
-                                "enum": [
-                                  "text",
-                                  "markdown"
-                                ]
-                              },
                               "configurationRefs": {
                                 "maxItems": 100,
                                 "type": "array",
@@ -1961,6 +1947,14 @@
                                     }
                                   ]
                                 }
+                              },
+                              "bodyFormat": {
+                                "default": "markdown",
+                                "type": "string",
+                                "enum": [
+                                  "text",
+                                  "markdown"
+                                ]
                               }
                             },
                             "required": [
@@ -2205,14 +2199,6 @@
           "type": "string",
           "maxLength": 100000
         },
-        "bodyFormat": {
-          "default": "text",
-          "type": "string",
-          "enum": [
-            "text",
-            "markdown"
-          ]
-        },
         "configurationRefs": {
           "maxItems": 100,
           "type": "array",
@@ -2351,6 +2337,14 @@
               }
             ]
           }
+        },
+        "bodyFormat": {
+          "default": "text",
+          "type": "string",
+          "enum": [
+            "text",
+            "markdown"
+          ]
         }
       },
       "required": [
@@ -2779,14 +2773,6 @@
                   "type": "string",
                   "maxLength": 100000
                 },
-                "bodyFormat": {
-                  "default": "text",
-                  "type": "string",
-                  "enum": [
-                    "text",
-                    "markdown"
-                  ]
-                },
                 "configurationRefs": {
                   "maxItems": 100,
                   "type": "array",
@@ -2925,6 +2911,14 @@
                       }
                     ]
                   }
+                },
+                "bodyFormat": {
+                  "default": "text",
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "markdown"
+                  ]
                 }
               },
               "required": [
@@ -3030,14 +3024,6 @@
             "body": {
               "type": "string",
               "maxLength": 100000
-            },
-            "bodyFormat": {
-              "default": "text",
-              "type": "string",
-              "enum": [
-                "text",
-                "markdown"
-              ]
             },
             "configurationRefs": {
               "maxItems": 100,
@@ -3177,6 +3163,14 @@
                   }
                 ]
               }
+            },
+            "bodyFormat": {
+              "default": "text",
+              "type": "string",
+              "enum": [
+                "text",
+                "markdown"
+              ]
             }
           },
           "required": [
@@ -3377,14 +3371,6 @@
                         "type": "string",
                         "maxLength": 100000
                       },
-                      "bodyFormat": {
-                        "default": "text",
-                        "type": "string",
-                        "enum": [
-                          "text",
-                          "markdown"
-                        ]
-                      },
                       "configurationRefs": {
                         "maxItems": 100,
                         "type": "array",
@@ -3523,6 +3509,14 @@
                             }
                           ]
                         }
+                      },
+                      "bodyFormat": {
+                        "default": "text",
+                        "type": "string",
+                        "enum": [
+                          "text",
+                          "markdown"
+                        ]
                       }
                     },
                     "required": [
@@ -3567,14 +3561,6 @@
                         "type": "string",
                         "maxLength": 100000
                       },
-                      "bodyFormat": {
-                        "default": "text",
-                        "type": "string",
-                        "enum": [
-                          "text",
-                          "markdown"
-                        ]
-                      },
                       "configurationRefs": {
                         "maxItems": 100,
                         "type": "array",
@@ -3713,6 +3699,14 @@
                             }
                           ]
                         }
+                      },
+                      "bodyFormat": {
+                        "default": "text",
+                        "type": "string",
+                        "enum": [
+                          "text",
+                          "markdown"
+                        ]
                       }
                     },
                     "required": [
@@ -4099,14 +4093,6 @@
                         "type": "string",
                         "maxLength": 100000
                       },
-                      "bodyFormat": {
-                        "default": "text",
-                        "type": "string",
-                        "enum": [
-                          "text",
-                          "markdown"
-                        ]
-                      },
                       "configurationRefs": {
                         "maxItems": 100,
                         "type": "array",
@@ -4245,6 +4231,14 @@
                             }
                           ]
                         }
+                      },
+                      "bodyFormat": {
+                        "default": "text",
+                        "type": "string",
+                        "enum": [
+                          "text",
+                          "markdown"
+                        ]
                       }
                     },
                     "required": [
@@ -4521,14 +4515,6 @@
                                   "type": "string",
                                   "maxLength": 100000
                                 },
-                                "bodyFormat": {
-                                  "default": "text",
-                                  "type": "string",
-                                  "enum": [
-                                    "text",
-                                    "markdown"
-                                  ]
-                                },
                                 "configurationRefs": {
                                   "maxItems": 100,
                                   "type": "array",
@@ -4667,6 +4653,14 @@
                                       }
                                     ]
                                   }
+                                },
+                                "bodyFormat": {
+                                  "default": "text",
+                                  "type": "string",
+                                  "enum": [
+                                    "text",
+                                    "markdown"
+                                  ]
                                 }
                               },
                               "required": [
