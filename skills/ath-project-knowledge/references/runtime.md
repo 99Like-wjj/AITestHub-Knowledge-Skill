@@ -1,4 +1,4 @@
-# 运行工具与集成（0.1.1）
+# 运行工具与集成（0.2.0）
 
 新工作稿使用 `ath.knowledge-work.v2`，写入时包含独立的选择分页回执数组 `selectionPages`。已有旧工作稿和待确认回执按原版本留存，由对应版本核对。
 
@@ -18,7 +18,7 @@
 
 `ToolPort.callTool(name,args)`返回官方原CallToolResult；`ResultPort.read(raw)`由共享层读出业务data或抛分类失败，`assertSafe(value)`进行结构/已知秘密检查。这里没有自定义协议包装。官方契约来自包内固定快照，仅结构检查，不替代服务端当前权限或refine。
 
-业务方法：`listIndex(projectId,input)`每次只读一页；`getContent(projectId,entryId,revisionId?)`仅明确正文；`prepareComparison(store,snapshot,{localIds,remoteEntryIds?})`保存精确意图；`dispatchComparison(store,snapshot,intentId)`最多发一次；`recoverComparison(...)`只读原key；`getComparison(projectId,id)`只取原比较。`readSelectionPage(store,snapshot,comparisonId,{limit?,afterSelectionId?})`一次读取并采用一页真实选择收据，返回`{snapshot,page:{data,raw}}`并持久保存该页hasMore/nextCursor；不自动读取全部。无需Web key。`readSelectionByOriginalKey(...,key)`是已知原key的补充恢复路径，先重查当前比较权限，再读取原提交回执。
+业务方法：`tree(projectId,{query?,includeArchived?,includeDeleted?,limit?})`只读目录轻索引并校验项目范围；`listIndex(projectId,input)`每次只读一页；`getContent(projectId,entryId,revisionId?)`仅明确正文；`prepareComparison(store,snapshot,{localIds,remoteEntryIds?})`保存精确意图；`dispatchComparison(store,snapshot,intentId)`最多发一次；`recoverComparison(...)`只读原key；`getComparison(projectId,id)`只取原比较。`readSelectionPage(store,snapshot,comparisonId,{limit?,afterSelectionId?})`一次读取并采用一页真实选择收据，返回`{snapshot,page:{data,raw}}`并持久保存该页hasMore/nextCursor；不自动读取全部。无需Web key。`readSelectionByOriginalKey(...,key)`是已知原key的补充恢复路径，先重查当前比较权限，再读取原提交回执。
 
 `store.create(projectId,spaceId)`产生独立workId；`store.read(workId)`返回`{work,digest}`；`store.update(workId,expectedDigest,mutate)`在锁内CAS。`addSource(work,source)`登记来源，`putDraft(work,draft)`明确新增/替换同localId提案，替换不暗改平台。source.disclosure/permissionNote和basis只是任务记载，不能mint授权或确认正确性。
 

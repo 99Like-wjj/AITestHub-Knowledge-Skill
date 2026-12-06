@@ -1,6 +1,10 @@
-# 平台工作流（0.1.1）
+# 平台工作流（0.2.0）
 
-`ath_knowledge spaces/list-index/search`发现；`get`明确正文/修订；`history`查历史。分页明确剩余范围；当前子串搜索不是全量语义召回，索引不含正文不代表没有相关知识。
+`ath_knowledge tree`读取目录与轻索引，`list-index/search`按子库或关键词定位；`get`明确正文/修订；`history`查历史。路径只用于导航，身份以 spaceId、entryId、revisionId 为准。分页明确剩余范围；当前子串搜索不是全量语义召回，索引不含正文不代表没有相关知识。
+
+默认排除已归档和已删除节点。需要追溯时显式读取已归档或已删除范围，不能把默认未返回解释为不存在。内部 Markdown 链接应按 entryId/revisionId 解析；链接目标失效、失权或已删除时返回明确占位。
+
+移动目录或知识只改变 parentId/spaceId，不生成正文修订，也不改变 UUID。归档目录只把根节点写为归档，子树按祖先继承只读和隐藏状态。删除空子库前先读 `space-impact`，有子目录、知识、比较或选择回执时服务端拒绝。正文归档/恢复与正文版本恢复是不同操作：前者改变当前入口状态，后者生成新修订。
 
 首次双方独立资料先列候选。localId稳定，正式entryId/修订从平台回执取得；名称/hash只提示候选。明确映射后仍检验共同基准。`ath_knowledge_changes compare`使用明确projectId/spaceId、manifest及平台范围，返回原comparison.id/digest/changeId；比较不写正式条目，但持久草案。
 

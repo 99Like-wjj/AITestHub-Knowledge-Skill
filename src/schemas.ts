@@ -13,17 +13,29 @@ export interface KnowledgeContent {
   summary: string;
   tags: string[];
   body: string;
+  bodyFormat: 'text' | 'markdown';
   configurationRefs: { configurationId: string; description: string }[];
   sourceRefs: (
     | { kind: 'requirementVersion'; requirementVersionId: string; note: string }
     | { kind: 'file'; fileId: string; note: string }
     | { kind: 'url'; url: string; note: string }
+    | {
+        kind: 'knowledgeEntry';
+        entryId: string;
+        revisionId: string | null;
+        note: string;
+      }
   )[];
+}
+export interface KnowledgePathItem {
+  id: string;
+  title: string;
 }
 export interface KnowledgeIndex {
   id: string;
   projectId: string;
   spaceId: string;
+  parentId: string;
   title: string;
   summary: string;
   tags: string[];
@@ -31,8 +43,28 @@ export interface KnowledgeIndex {
   revisionNo: number;
   rowVersion: number;
   contentDigest: string;
+  archived: boolean;
   deleted: boolean;
+  path: KnowledgePathItem[];
   updatedAt: string;
+}
+export interface KnowledgeTreeNode {
+  kind: 'space' | 'entry';
+  id: string;
+  projectId: string;
+  parentId: string | null;
+  title: string;
+  summary: string;
+  path: KnowledgePathItem[];
+  tags: string[];
+  rowVersion: number;
+  position: number;
+  revisionId: string | null;
+  revisionNo: number | null;
+  childCount: number;
+  entryCount: number;
+  archived: boolean;
+  deleted: boolean;
 }
 export interface KnowledgeRevision {
   id: string;
@@ -107,6 +139,10 @@ export const entryReplySchema = officialSchema<{
   entry: KnowledgeIndex;
   revision: KnowledgeRevision;
 }>('knowledgeEntryResponseSchema');
+export const treeReplySchema = officialSchema<{
+  nodes: KnowledgeTreeNode[];
+  generatedAt: string;
+}>('knowledgeTreeResponseSchema');
 export const comparisonSchema = officialSchema<KnowledgeComparison>(
   'knowledgeComparisonSchema',
 );

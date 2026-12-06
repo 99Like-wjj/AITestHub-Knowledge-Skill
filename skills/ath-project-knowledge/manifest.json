@@ -1,8 +1,8 @@
 {
   "manifestVersion": "0.1.0",
   "skillId": "ath-project-knowledge",
-  "version": "0.1.1",
-  "ruleVersion": "0.1.1",
+  "version": "0.2.0",
+  "ruleVersion": "0.2.0",
   "license": "MIT",
   "releaseStatus": "candidate",
   "targets": ["local", "platform"],
@@ -24,8 +24,8 @@
   },
   "officialContract": {
     "protocolVersion": "2026-07-28",
-    "snapshot": "runtime/src/contracts/knowledge.13a8a1d7.snapshot.json",
-    "snapshotSha256": "be11ee26be43d1ba5ed7ff2eef66e2407a19fc2d48f1180234dcbf4098803d12",
+    "snapshot": "runtime/src/contracts/knowledge.0.1.13.snapshot.json",
+    "snapshotSha256": "3a8ef8b5cb05d5359d93a68f5a55b33bb372e0a503995383c131beff49476ef4",
     "structuralValidationOnly": true,
     "serverRemainsBusinessAuthority": true
   },

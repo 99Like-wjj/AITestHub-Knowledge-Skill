@@ -9,6 +9,7 @@ import {
   contentSchema,
   indexReplySchema,
   entryReplySchema,
+  treeReplySchema,
   comparisonSchema,
   selectionReceiptSchema,
   operationStatusSchema,
@@ -57,6 +58,7 @@ export class KnowledgeWorkflow {
       spaceId?: string;
       query?: string;
       tag?: string;
+      includeArchived?: boolean;
       includeDeleted?: boolean;
       afterId?: string;
       limit?: number;
@@ -68,6 +70,7 @@ export class KnowledgeWorkflow {
         spaceId: id.optional(),
         query: z.string().max(200).optional(),
         tag: z.string().max(60).optional(),
+        includeArchived: z.boolean().optional(),
         includeDeleted: z.boolean().optional(),
         afterId: id.optional(),
         limit: z.number().int().min(1).max(200).optional(),
@@ -93,6 +96,33 @@ export class KnowledgeWorkflow {
           result.data.nextCursor !== result.data.entries.at(-1)?.id))
     )
       return fail('INDEX_SCOPE_MISMATCH', '索引项目/子库或分页基准不符。');
+    return result;
+  }
+  async tree(
+    projectId: string,
+    input: {
+      query?: string;
+      includeArchived?: boolean;
+      includeDeleted?: boolean;
+      limit?: number;
+    } = {},
+  ) {
+    id.parse(projectId);
+    const validated = z
+      .strictObject({
+        query: z.string().max(200).optional(),
+        includeArchived: z.boolean().optional(),
+        includeDeleted: z.boolean().optional(),
+        limit: z.number().int().min(1).max(5000).optional(),
+      })
+      .parse(input);
+    const result = await this.call(
+      'ath_knowledge',
+      { op: 'tree', projectId, input: validated },
+      treeReplySchema,
+    );
+    if (result.data.nodes.some((node) => node.projectId !== projectId))
+      return fail('TREE_SCOPE_MISMATCH', '知识树返回了其他项目节点。');
     return result;
   }
   async getContent(projectId: string, entryId: string, revisionId?: string) {

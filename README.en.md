@@ -4,7 +4,7 @@
 
 [Document a rule](#quick-start) · [Compare and save](#hosts) · [Source checks](#maintenance)
 
-`ath-project-knowledge` maintains feature maps, shared rules, and source indexes. A tester can ask the AI where a rule came from or compare local notes with entries already in AITestHub. When the team designs its next case, it can cite the specific knowledge revision it used.
+`ath-project-knowledge` maintains hierarchical project feature maps, shared rules, and source indexes. A tester can ask the AI where a rule came from or compare local notes with entries already in AITestHub. When the team designs its next case, it can cite the specific knowledge revision it used.
 
 <a id="quick-start"></a>
 
@@ -12,7 +12,7 @@
 
 For an order workspace, a feature map tells the tester where to open order details. A business rule explains when an order should display “Paid.” An API index points to the order and payment definitions. Separate entries let a tester retrieve just the material relevant to a case.
 
-1. Select the project, knowledge collection, and permitted sources. The AI reads the index first, then opens the entries relevant to the question.
+1. Select the project, knowledge folder, and permitted sources. The AI reads the tree and index first, then opens the entries relevant to the question. Internal links resolve by stable entry UUID.
 2. It drafts the rule with its scope, exceptions, and sources. If code behavior differs from a confirmed requirement, the discrepancy goes to a business reviewer.
 3. When the local collection and platform both contain material, compare them first. A person chooses the local entry, the platform entry, or an edited merge for each difference. The platform checks the base revision again and records those decisions. Unselected entries keep their content.
 
@@ -20,7 +20,7 @@ For an order workspace, a feature map tells the tester where to open order detai
 
 ![Order knowledge collection with a feature map, state rules, and API references, searchable by title, tag, or content](docs/readme/en/project-knowledge.png)
 
-This local build shows synthetic order data with labels translated for this guide. **Import and compare** opens the comparison workflow. **Version history** shows how an entry changed. Case design can cite the entries selected for its task. [Case Design Skill](https://github.com/99Like-wjj/AITestHub-CaseDesign-Skill/blob/main/README.en.md)
+This local build shows synthetic order data with labels translated for this guide. **Import and compare** opens the comparison workflow. **Version history** shows how an entry changed. Folders can be moved, archived, restored, and only empty folders can be deleted. Case design can cite the entries selected for its task. [Case Design Skill](https://github.com/99Like-wjj/AITestHub-CaseDesign-Skill/blob/main/README.en.md)
 
 <a id="hosts"></a>
 

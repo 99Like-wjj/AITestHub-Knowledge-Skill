@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import snapshot from './contracts/knowledge.13a8a1d7.snapshot.json' with { type: 'json' };
+import snapshot from './contracts/knowledge.0.1.13.snapshot.json' with { type: 'json' };
 import { fail } from './errors.js';
 
 /** Generated official structural snapshots; refinements/current permissions remain server authority. */
