@@ -17,11 +17,12 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "verify:contract": "node scripts/verify-snapshot.mjs",
     "package": "pnpm build && node scripts/package.mjs",
     "verify:package": "node scripts/verify-package.mjs && node scripts/verify-runtime.mjs",
     "format:check": "prettier --check \"src/**/*.ts\" \"scripts/*.mjs\" package.json tsconfig.json",
     "format:docs": "prettier --check AGENTS.md AGENTS.example.md CONTRIBUTING.md SECURITY.md README.md SOURCE_PUBLICATION.md \"docs/development/*.md\" .github/pull_request_template.md .prettierrc.json",
-    "quality:check": "pnpm format:check && pnpm format:docs && pnpm typecheck"
+    "quality:check": "pnpm format:check && pnpm format:docs && pnpm typecheck && pnpm verify:contract"
   },
   "dependencies": {
     "zod": "4.6.7"

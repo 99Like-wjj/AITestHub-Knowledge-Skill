@@ -6,66 +6,34 @@ import { fail } from './errors.js';
 export const contractProvenance = Object.freeze({
   protocolVersion: snapshot.protocolVersion,
   sourceHashes: snapshot.sourceHashes,
-  sourceFiles: snapshot.sourceFiles,
+  catalogSha256: snapshot.catalogSha256,
 });
 type JsonSchemaInput = Parameters<typeof z.fromJSONSchema>[0];
-type SchemaNode = { [key: string]: unknown };
-function branches(raw: unknown, definitions: unknown): [string, z.ZodType][] {
-  const node = raw as SchemaNode;
-  if (Array.isArray(node.anyOf) || Array.isArray(node.oneOf)) {
-    if (
-      Object.keys(node).some(
-        (key) => !['$schema', 'type', '$defs', 'anyOf', 'oneOf'].includes(key),
-      ) ||
-      (node.type !== undefined && node.type !== 'object')
-    )
-      return fail(
-        'CONTRACT_WRAPPER_UNSUPPORTED',
-        '未支持的工具契约wrapper，不猜测或宽松验证。',
-      );
-    const alternatives = (node.anyOf ?? node.oneOf) as unknown[];
-    return alternatives.flatMap((child) =>
-      branches(child, definitions ?? node.$defs),
-    );
-  }
-  const op = (node.properties as SchemaNode | undefined)?.op as
-    SchemaNode | undefined;
-  if (
-    typeof op?.const !== 'string' ||
-    node.type !== 'object' ||
-    node.additionalProperties !== false
-  )
-    return fail(
-      'CONTRACT_BRANCH_UNSUPPORTED',
-      '工具分支必须明确op并禁止额外属性。',
-    );
-  return [
-    [
-      op.const,
-      z.fromJSONSchema({
-        ...node,
-        ...(definitions ? { $defs: definitions } : {}),
-      } as JsonSchemaInput),
-    ],
-  ];
-}
+const definitions = snapshot.$defs;
 const tools = new Map(
-  Object.entries(snapshot.tools).map(([name, schema]) => {
-    const grouped = new Map<string, z.ZodType[]>();
-    for (const [op, branch] of branches(schema, (schema as SchemaNode).$defs))
-      grouped.set(op, [...(grouped.get(op) ?? []), branch]);
-    return [
-      name,
-      new Map(
-        [...grouped].map(([op, alternatives]) => [op, z.union(alternatives)]),
-      ),
-    ];
-  }),
+  Object.entries(snapshot.tools).map(([name, operations]) => [
+    name,
+    new Map(
+      Object.entries(operations).map(([op, schema]) => [
+        op,
+        z.fromJSONSchema({
+          ...(schema as Record<string, unknown>),
+          $defs: definitions,
+        } as JsonSchemaInput),
+      ]),
+    ),
+  ]),
 );
 const components = new Map(
   Object.entries(snapshot.schemas).map(([name, schema]) => [
     name,
-    z.fromJSONSchema(schema as JsonSchemaInput),
+    z.fromJSONSchema({
+      ...(schema as Record<string, unknown>),
+      $defs: {
+        ...definitions,
+        ...((schema as { $defs?: Record<string, unknown> }).$defs ?? {}),
+      },
+    } as JsonSchemaInput),
   ]),
 );
 export function officialSchema<T>(name: string): z.ZodType<T> {

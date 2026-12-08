@@ -25,7 +25,7 @@
   "officialContract": {
     "protocolVersion": "2026-07-28",
     "snapshot": "runtime/src/contracts/knowledge.0.1.13.snapshot.json",
-    "snapshotSha256": "1b14879a9581fdc5219e9d0c17fbd88e11a9e0541a15f250808377b9e5f51ec7",
+    "snapshotSha256": "3f94b7d3147598532ea6939e1e71b7b877d9d121c2b95a0c7cb0397f60ac4c9b",
     "structuralValidationOnly": true,
     "serverRemainsBusinessAuthority": true
   },
