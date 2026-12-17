@@ -2,6 +2,10 @@
 
 [English](README.en.md) · [AITestHub 平台](https://github.com/99Like-wjj/AITestHub) · [Skill 使用入口](skills/ath-project-knowledge/SKILL.md)
 
+**[下载 ath-project-knowledge 0.2.0 正式版](https://github.com/99Like-wjj/AITestHub-Knowledge-Skill/releases/download/v0.2.0/ath-project-knowledge-0.2.0.zip)** · [校验文件](https://github.com/99Like-wjj/AITestHub-Knowledge-Skill/releases/tag/v0.2.0)
+
+将 ZIP 解压到宿主的 Skill 目录，保留完整的 `ath-project-knowledge` 文件夹，重新打开会话。按条目比较本地提案和平台修订，明确选择后再提交。
+
 [整理一条规则](#quick-start) · [比较与写回](#hosts) · [源码维护](#maintenance)
 
 `ath-project-knowledge` 帮团队维护带层级目录的项目功能地图、通用规则和资料索引。测试人员可以让 AI 查一条规则的来源，也可以把本地资料与平台条目逐项比较。下一次设计用例时，团队能直接引用选定的知识修订。
@@ -18,9 +22,11 @@
 
 > 用 `ath-project-knowledge` 整理订单的状态展示规则。只读我选的需求 V1 和订单功能地图，标明依据。如果平台已有相关条目，先给我看差异。
 
-![订单项目知识库列出功能地图、状态展示规则和接口资料索引，可按标题、标签或正文检索](docs/readme/project-knowledge.png)
+下图由 Ego 在 AITestHub 0.1.19 实际页面截取，使用公开演示数据。
 
-本地构建的项目知识页，使用合成订单资料。通过“导入并比较”可以查看两份资料的差异，通过“版本历史”可以回查条目的修订。目录可以移动、归档和恢复，空子库可以删除；用例设计可引用当前任务实际选中的条目。[用例设计 Skill](https://github.com/99Like-wjj/AITestHub-CaseDesign-Skill)
+![项目知识中的订单规则与条目目录](docs/readme/project-knowledge.png)
+
+通过“导入并比较”可以查看两份资料的差异，通过“版本历史”可以回查条目的修订。目录可以移动、归档和恢复，空子库可以删除；用例设计可引用当前任务实际选中的条目。[用例设计 Skill](https://github.com/99Like-wjj/AITestHub-CaseDesign-Skill)
 
 <a id="hosts"></a>
 

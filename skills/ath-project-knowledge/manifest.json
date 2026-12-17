@@ -4,7 +4,7 @@
   "version": "0.2.0",
   "ruleVersion": "0.2.0",
   "license": "MIT",
-  "releaseStatus": "candidate",
+  "releaseStatus": "stable",
   "targets": ["local", "platform"],
   "runtime": {
     "node": "24.19.0",

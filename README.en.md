@@ -2,6 +2,10 @@
 
 [简体中文](README.md) · [AITestHub](https://github.com/99Like-wjj/AITestHub/blob/main/README.en.md) · [Skill instructions](skills/ath-project-knowledge/SKILL.md)
 
+**[Download ath-project-knowledge 0.2.0](https://github.com/99Like-wjj/AITestHub-Knowledge-Skill/releases/download/v0.2.0/ath-project-knowledge-0.2.0.zip)** · [Checksums](https://github.com/99Like-wjj/AITestHub-Knowledge-Skill/releases/tag/v0.2.0)
+
+Extract the ZIP into your host’s skills directory. Keep the entire `ath-project-knowledge` folder, then start a new session. Compare local proposals with saved revisions and choose which changes to submit.
+
 [Document a rule](#quick-start) · [Compare and save](#hosts) · [Source checks](#maintenance)
 
 `ath-project-knowledge` maintains hierarchical project feature maps, shared rules, and source indexes. A tester can ask the AI where a rule came from or compare local notes with entries already in AITestHub. When the team designs its next case, it can cite the specific knowledge revision it used.
@@ -18,9 +22,11 @@ For an order workspace, a feature map tells the tester where to open order detai
 
 > Use `ath-project-knowledge` to document the order status display rule from the V1 requirement and feature map I selected. Cite the source and show me the differences if the platform already has a related entry.
 
-![Order knowledge collection with a feature map, state rules, and API references, searchable by title, tag, or content](docs/readme/en/project-knowledge.png)
+Captured in Ego on AITestHub 0.1.19. The interface is in Chinese and the project uses sample data.
 
-This local build shows synthetic order data with labels translated for this guide. **Import and compare** opens the comparison workflow. **Version history** shows how an entry changed. Folders can be moved, archived, restored, and only empty folders can be deleted. Case design can cite the entries selected for its task. [Case Design Skill](https://github.com/99Like-wjj/AITestHub-CaseDesign-Skill/blob/main/README.en.md)
+![Order rules in the project knowledge library](docs/readme/project-knowledge.png)
+
+**Import and compare** opens the comparison workflow. **Version history** shows how an entry changed. Folders can be moved, archived, restored, and only empty folders can be deleted. Case design can cite the entries selected for its task. [Case Design Skill](https://github.com/99Like-wjj/AITestHub-CaseDesign-Skill/blob/main/README.en.md)
 
 <a id="hosts"></a>
 
